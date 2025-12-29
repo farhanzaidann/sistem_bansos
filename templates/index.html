@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistem Bansos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <header>
+        <div>
+            <h2>Sistem Informasi Bantuan Sosial</h2>
+            <span class="role-badge">{{ current_user.role }}</span>
+        </div>
+        <p>User: <b>{{ current_user.username }}</b> | <a href="/logout">Logout</a></p>
+    </header>
+
+    {% if current_user.role == 'Admin' %}
+    <div class="form-group">
+        <h3>Tambah Data Penerima</h3>
+        <form action="/tambah" method="POST">
+            <input type="text" name="nama" placeholder="Nama Lengkap" required>
+            <input type="text" name="nik" placeholder="NIK (16 Digit)" required>
+            <select name="jenis">
+                <option value="PKH">PKH</option>
+                <option value="BLT">BLT</option>
+                <option value="Bansos Sembako">Bansos Sembako</option>
+            </select>
+            <button type="submit" class="btn-primary">Tambah Data</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>NIK</th>
+                <th>Jenis Bansos</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in data %}
+            <tr>
+                <td>{{ p.nama }}</td>
+                <td>{{ p.nik }}</td>
+                <td>{{ p.jenis_bansos }}</td>
+                <td>
+                    {% if current_user.role == 'Admin' %}
+                    <a href="/edit/{{ p.id }}" class="link-edit">Edit</a>
+                    <a href="/delete/{{ p.id }}" class="link-delete" onclick="return confirm('Hapus data ini?')">Hapus</a>
+                    {% else %}
+                    <span style="color: #ccc;">No Access</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

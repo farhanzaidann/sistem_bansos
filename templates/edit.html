@@ -1,0 +1,13 @@
+<div class="container">
+    <h3>Edit Data Penerima</h3>
+    <form method="POST">
+        <input type="text" name="nama" value="{{ p.nama }}">
+        <input type="text" name="nik" value="{{ p.nik }}">
+        <select name="jenis">
+            <option value="PKH" {% if p.jenis_bansos == 'PKH' %}selected{% endif %}>PKH</option>
+            <option value="BLT" {% if p.jenis_bansos == 'BLT' %}selected{% endif %}>BLT</option>
+        </select>
+        <button type="submit">Simpan Perubahan</button>
+        <a href="/">Batal</a>
+    </form>
+</div>
